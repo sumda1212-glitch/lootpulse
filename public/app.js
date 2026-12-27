@@ -460,6 +460,11 @@ function getFilteredNews() {
       (n.tags || []).includes('drm') ||
       /(denuvo|drm|anti-tamper)/i.test(`${n.title} ${n.summary}`)
     );
+  } else if (state.newsMode === 'upcoming') {
+    items = items.filter((n) =>
+      (n.tags || []).includes('upcoming') ||
+      /(upcoming|release date|announced|reveal|trailer|coming soon|launches|delayed|2027|2028)/i.test(`${n.title} ${n.summary}`)
+    );
   }
   if (state.launcher !== 'all') {
     items = items.filter((n) => (n.launchers || []).includes(state.launcher) || (n.tags || []).includes(state.launcher));
