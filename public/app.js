@@ -942,7 +942,7 @@ function renderFrontNews() {
     .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
   const pool = sortedNews.length ? sortedNews : state.news;
   const withImages = pool.filter((n) => Boolean(n.image));
-  const latest = withImages.length >= 5 ? withImages : [...withImages, ...pool.filter((n) => !n.image)];
+  const latest = withImages.length ? withImages : pool;
 
   const slides = latest.slice(0, 5);
   if (carouselIndex >= slides.length) carouselIndex = 0;
