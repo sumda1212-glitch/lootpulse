@@ -49,7 +49,7 @@ const sourceHealth = {
   xbox: { name: 'Xbox Wire RSS', category: 'Xbox / Console News', status: 'idle', count: 0, updatedAt: null, error: null },
   nintendolife: { name: 'Nintendo Life RSS', category: 'Switch / Console News', status: 'idle', count: 0, updatedAt: null, error: null },
   tomshardware: { name: "Tom's Hardware RSS", category: 'PC Hardware News', status: 'idle', count: 0, updatedAt: null, error: null },
-  videocardz: { name: 'VideoCardz RSS', category: 'GPU / PC Hardware News', status: 'idle', count: 0, updatedAt: null, error: null },
+  videocardz: { name: 'Wccftech Hardware RSS', category: 'GPU / PC Hardware News', status: 'idle', count: 0, updatedAt: null, error: null },
 };
 
 const CHEAPSHARK_STORES = {
@@ -497,11 +497,11 @@ async function getNews(force = false) {
     { id: 'eurogamer', url: 'https://www.eurogamer.net/feed', outlet: 'Eurogamer' },
     { id: 'rps', url: 'https://www.rockpapershotgun.com/feed', outlet: 'Rock Paper Shotgun' },
     { id: 'ign', url: 'https://feeds.feedburner.com/ign/games-all', outlet: 'IGN' },
-    { id: 'playstation', url: 'https://blog.playstation.com/feed/', outlet: 'PlayStation Blog' },
+    { id: 'playstation', url: 'https://www.pushsquare.com/feeds/latest', outlet: 'Push Square (PS)' },
     { id: 'xbox', url: 'https://news.xbox.com/en-us/feed/', outlet: 'Xbox Wire' },
     { id: 'nintendolife', url: 'https://www.nintendolife.com/feeds/latest', outlet: 'Nintendo Life' },
     { id: 'tomshardware', url: 'https://www.tomshardware.com/feeds/all', outlet: "Tom's Hardware" },
-    { id: 'videocardz', url: 'https://videocardz.com/feed', outlet: 'VideoCardz' },
+    { id: 'videocardz', url: 'https://wccftech.com/feed/', outlet: 'Wccftech' },
   ];
 
   const settled = await Promise.allSettled(feeds.map((f) => fetchRssFeed(f)));
