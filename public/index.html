@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=7" />
+  <link rel="stylesheet" href="/styles.css?v=8" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -103,6 +103,8 @@
   </header>
 
   <main id="mainContent" class="container main-content">
+    <div id="tickerBar" class="ticker-bar" aria-label="Live free games and breaking news ticker" hidden></div>
+
     <div id="fallbackBanner" class="fallback-banner" hidden>
       <span class="banner-dot" aria-hidden="true"></span>
       <span>Showing the built-in offline snapshot because live external feeds could not be reached from this network. Hit <strong>Refresh</strong> once online to pull live drops.</span>
@@ -237,6 +239,6 @@
 
   <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="/app.js?v=20"></script>
+  <script type="module" src="/app.js?v=21"></script>
 </body>
 </html>
