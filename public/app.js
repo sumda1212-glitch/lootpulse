@@ -905,8 +905,8 @@ function renderFrontNews() {
   if (carouselIndex >= slides.length) carouselIndex = 0;
   const activeSlide = slides[carouselIndex];
 
-  const row1Cards = latest.slice(5, 6);
-  const row2Cards = latest.slice(6, 8);
+  const row1Cards = [];
+  const row2Cards = [];
   const activeFreebies = state.giveaways.filter((i) => i.status === 'active' && (!i.endDate || Date.parse(i.endDate) > Date.now()));
   const miniTiles = activeFreebies.slice(0, 9);
   const totalWorth = activeFreebies.reduce((sum, i) => sum + (Number(i.worth) || 0), 0);
@@ -934,7 +934,7 @@ function renderFrontNews() {
 
     <div class="edge-bento">
       <!-- Featured 2-col Carousel -->
-      <article class="edge-carousel slide-in-${carouselDir}" id="edgeCarouselCard">
+      <article class="edge-carousel slide-in-${carouselDir}" id="edgeCarouselCard" style="grid-column: span 2">
         ${activeSlide.image
           ? `<img class="edge-carousel-bg" src="${escapeHtml(activeSlide.image)}" alt="${escapeHtml(activeSlide.title)}" loading="lazy" data-fallback-title="${escapeHtml(activeSlide.title)}" data-fallback-bg="${escapeHtml(fallbackGradient(activeSlide))}" />`
           : `<div class="edge-carousel-bg" style="background:${fallbackGradient(activeSlide)}"></div>`}
