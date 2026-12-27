@@ -26,6 +26,8 @@ const STORAGE_KEYS = {
   seenIds: 'lootpulse_seen_ids_v1',
   accent: 'claimdeck_accent_v1',
   hypeIds: 'claimdeck_hype_v1',
+  lang: 'claimdeck_lang_v1',
+  webhook: 'claimdeck_discord_webhook_v1',
 };
 
 const state = {
@@ -60,6 +62,9 @@ const els = {
   syncStatusBtn: document.getElementById('syncStatusBtn'),
   refreshBtn: document.getElementById('refreshBtn'),
   themeToggleBtn: document.getElementById('themeToggleBtn'),
+  langToggleBtn: document.getElementById('langToggleBtn'),
+  langLabel: document.getElementById('langLabel'),
+  backToTopBtn: document.getElementById('backToTopBtn'),
   brandHome: document.getElementById('brandHome'),
   fallbackBanner: document.getElementById('fallbackBanner'),
   tickerBar: document.getElementById('tickerBar'),
@@ -767,6 +772,10 @@ function renderSources() {
           `;
         }).join('')}
       </div>
+      <div class="alert-actions" style="margin-top:14px">
+        <input id="discordWebhookInput" type="url" placeholder="Paste Discord Webhook URL (optional)" value="${escapeHtml(readJson(STORAGE_KEYS.webhook, ''))}" style="flex:1;min-width:220px;height:36px;padding:0 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg-elev);color:var(--text)" />
+        <button class="btn btn-secondary btn-sm" id="testWebhookBtn" type="button">Send Test to Discord</button>
+      </div>
     </div>
 
     <div class="panel-card">
@@ -786,6 +795,30 @@ function renderSources() {
       </div>
     </div>
   `;
+
+  document.getElementById('testWebhookBtn')?.addEventListener('click', async () => {
+    const url = (document.getElementById('discordWebhookInput')?.value || '').trim();
+    writeJson(STORAGE_KEYS.webhook, url);
+    if (!url || !url.startsWith('https://discord.com/api/webhooks/')) {
+      toast('Enter a valid Discord Webhook URL');
+      return;
+    }
+    const top = state.giveaways.find((g) => g.status === 'active');
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          content: top
+            ? `🎮 **ClaimDeck Alert:** ${top.title} (${top.worthText}) is FREE!\n${safeUrl(top.url)}\nMore free games: https://claimdeck.vercel.app`
+            : '🎮 **ClaimDeck Test Alert** — Discord webhook connected!',
+        }),
+      });
+      toast(res.ok ? 'Sent to Discord! 🎉' : `Discord error (${res.status})`);
+    } catch {
+      toast('Could not reach Discord webhook');
+    }
+  });
 
   document.getElementById('enableNotifBtn')?.addEventListener('click', async () => {
     if (!('Notification' in window)) return;
@@ -1578,7 +1611,39 @@ setInterval(() => {
   });
 }, 60000);
 
+// Back to top button
+window.addEventListener('scroll', () => {
+  if (els.backToTopBtn) els.backToTopBtn.hidden = window.scrollY < 420;
+}, { passive: true });
+els.backToTopBtn?.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// Language switcher (EN / বাংলা)
+function applyLang(lang) {
+  const isBn = lang === 'bn';
+  writeJson(STORAGE_KEYS.lang, lang);
+  if (els.langLabel) els.langLabel.textContent = isBn ? 'EN' : 'বাং';
+  const labels = isBn
+    ? { live: 'লাইভ ফ্রি গেম', upcoming: 'আসছে', news: 'গেমিং নিউজ', saved: 'সেভ ও ক্লেইম', sources: 'অ্যালার্ট ও সোর্স' }
+    : { live: 'Live Freebies', upcoming: 'Coming Soon', news: 'Free News', saved: 'Saved & Claimed', sources: 'Alerts & Sources' };
+  document.querySelectorAll('.nav-tab').forEach((btn) => {
+    const key = btn.dataset.tab;
+    const countEl = btn.querySelector('.tab-count');
+    if (labels[key]) {
+      btn.childNodes[0].textContent = `${labels[key]} `;
+      if (countEl) btn.appendChild(countEl);
+    }
+  });
+}
+els.langToggleBtn?.addEventListener('click', () => {
+  const cur = readJson(STORAGE_KEYS.lang, 'en');
+  applyLang(cur === 'en' ? 'bn' : 'en');
+  toast(cur === 'en' ? 'ভাষা: বাংলা' : 'Language: English');
+});
+
 // Init
+applyLang(readJson(STORAGE_KEYS.lang, 'en'));
 const initialTab = new URLSearchParams(window.location.search).get('tab');
 if (initialTab && ['live', 'launchers', 'upcoming', 'news', 'saved', 'sources'].includes(initialTab)) {
   state.tab = initialTab;
