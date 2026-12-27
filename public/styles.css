@@ -1573,6 +1573,42 @@ body {
   animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes slideBlurNext {
+  0% {
+    opacity: 0.25;
+    transform: translateX(36px) scale(1.03);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes slideBlurPrev {
+  0% {
+    opacity: 0.25;
+    transform: translateX(-36px) scale(1.03);
+    filter: blur(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.edge-carousel.slide-in-next .edge-carousel-bg,
+.edge-carousel.slide-in-next .edge-carousel-link {
+  animation: slideBlurNext 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.edge-carousel.slide-in-prev .edge-carousel-bg,
+.edge-carousel.slide-in-prev .edge-carousel-link {
+  animation: slideBlurPrev 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
