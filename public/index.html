@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LootPulse — Every Free Game. Every Launcher. Anytime.</title>
+  <meta name="description" content="Find live free games, giveaways, DLCs, beta keys, and gaming freebie news across Steam, Epic Games, GOG, PlayStation, Xbox, Nintendo Switch, Itch.io, Ubisoft, EA, Battle.net, and Mobile." />
+  <meta name="theme-color" content="#090b10" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=5" />
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+
+  <header class="topbar" role="banner">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand" id="brandHome" aria-label="LootPulse Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M4 17h5l3.5-9 5 16 4-11 3 4H28" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Loot<span>Pulse</span></span>
+          <span class="brand-tag">All launchers · Live radar</span>
+        </span>
+      </a>
+
+      <div class="search-wrap" role="search">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/>
+          <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search games, launchers, DLC, news…"
+          aria-label="Search free games, launchers, DLC, and news"
+          autocomplete="off"
+        />
+        <kbd class="search-kbd" aria-hidden="true">/</kbd>
+        <button id="clearSearchBtn" class="clear-search" type="button" aria-label="Clear search" hidden>×</button>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="syncStatusBtn" class="status-pill" type="button" title="View upstream source status">
+          <span class="pulse-dot" id="statusDot" aria-hidden="true"></span>
+          <span id="statusLabel">Syncing…</span>
+        </button>
+
+        <button id="refreshBtn" class="icon-btn" type="button" title="Refresh feeds now" aria-label="Refresh feeds now">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-2.64-6.36L21 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M21 3v5h-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle light or dark theme" aria-label="Toggle color theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Primary views">
+      <div class="container nav-inner">
+        <button class="nav-tab active" data-tab="live" type="button">
+          Live Freebies <span class="tab-count" id="countLive">0</span>
+        </button>
+        <button class="nav-tab" data-tab="upcoming" type="button">
+          Coming Soon <span class="tab-count" id="countUpcoming">0</span>
+        </button>
+        <button class="nav-tab" data-tab="news" type="button">
+          Free News <span class="tab-count" id="countNews">0</span>
+        </button>
+        <button class="nav-tab" data-tab="saved" type="button">
+          Saved &amp; Claimed <span class="tab-count" id="countSaved">0</span>
+        </button>
+        <button class="nav-tab" data-tab="sources" type="button">
+          Alerts &amp; Sources
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="mainContent" class="container main-content">
+    <div id="fallbackBanner" class="fallback-banner" hidden>
+      <span class="banner-dot" aria-hidden="true"></span>
+      <span>Showing the built-in offline snapshot because live external feeds could not be reached from this network. Hit <strong>Refresh</strong> once online to pull live drops.</span>
+    </div>
+
+    <section id="heroSection" class="hero" aria-label="Featured free game spotlight"></section>
+
+    <section id="frontNewsSection" class="front-news" aria-label="Latest breaking gaming news" hidden></section>
+
+    <section id="statsStrip" class="stats-strip" aria-label="Free game summary statistics">
+      <article class="stat-card">
+        <span class="stat-label">Active Freebies</span>
+        <strong class="stat-value" id="statActive">—</strong>
+        <span class="stat-sub">Across all launchers</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Total Free Value</span>
+        <strong class="stat-value accent" id="statValue">—</strong>
+        <span class="stat-sub">Claimable right now</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Ending Soon (&lt;48h)</span>
+        <strong class="stat-value warn" id="statExpiring">—</strong>
+        <span class="stat-sub">Grab before reset</span>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Your Claimed Savings</span>
+        <strong class="stat-value cyan" id="statSavedValue">$0.00</strong>
+        <span class="stat-sub" id="statSavedCount">0 games tracked</span>
+      </article>
+    </section>
+
+    <section id="filterBar" class="filter-bar" aria-label="Filter giveaways">
+      <div class="launcher-scroll" id="launcherChips" role="group" aria-label="Filter by launcher"></div>
+
+      <div class="filter-controls" id="giveawayFilterControls">
+        <label class="select-wrap">
+          <span class="sr-only">Filter by device</span>
+          <select id="deviceFilter" aria-label="Filter by device">
+            <option value="all">All Devices</option>
+            <option value="pc">PC</option>
+            <option value="console">Console</option>
+            <option value="mobile">Mobile</option>
+            <option value="web">Web / Browser</option>
+          </select>
+        </label>
+
+        <label class="select-wrap">
+          <span class="sr-only">Filter by type</span>
+          <select id="typeFilter" aria-label="Filter by giveaway type">
+            <option value="all">All Types</option>
+            <option value="game">Full Games</option>
+            <option value="dlc">DLC &amp; Add-ons</option>
+            <option value="beta">Beta / Early Access</option>
+            <option value="loot">In-Game Loot</option>
+          </select>
+        </label>
+
+        <label class="select-wrap">
+          <span class="sr-only">Sort giveaways</span>
+          <select id="sortSelect" aria-label="Sort giveaways">
+            <option value="ending">Ending Soonest</option>
+            <option value="worth">Highest Value</option>
+            <option value="newest">Newest Added</option>
+            <option value="popular">Most Popular</option>
+          </select>
+        </label>
+
+        <button id="toggleHideClaimed" class="chip-toggle" type="button" aria-pressed="false">
+          Hide Claimed
+        </button>
+
+        <button id="toggleHighValue" class="chip-toggle" type="button" aria-pressed="false">
+          $15+ Only
+        </button>
+
+        <button id="selectAllVisibleBtn" class="chip-toggle" type="button">
+          Select All
+        </button>
+
+        <button id="bulkClaimBtn" class="btn btn-primary btn-sm" type="button" hidden>
+          Claim Selected (0) →
+        </button>
+
+        <button id="resetFiltersBtn" class="text-btn" type="button" hidden>
+          Reset filters
+        </button>
+      </div>
+
+      <div class="filter-controls" id="newsFilterControls" hidden>
+        <div class="segmented" role="group" aria-label="News filter">
+          <button class="seg-btn active" data-news-mode="freebie" type="button">Freebies &amp; Deals</button>
+          <button class="seg-btn" data-news-mode="all" type="button">All News</button>
+          <button class="seg-btn" data-news-mode="pc" type="button">PC</button>
+          <button class="seg-btn" data-news-mode="playstation" type="button">PlayStation</button>
+          <button class="seg-btn" data-news-mode="console" type="button">Console</button>
+          <button class="seg-btn" data-news-mode="hardware" type="button">PC Hardware</button>
+        </div>
+        <span class="results-hint" id="newsHint"></span>
+      </div>
+    </section>
+
+    <section id="viewHeader" class="view-header">
+      <div>
+        <h1 id="viewTitle">Live Free Games &amp; Giveaways</h1>
+        <p id="viewSubtitle" class="view-subtitle">Tracking Steam, Epic Games, GOG, PlayStation, Xbox, Nintendo Switch, Itch.io, Ubisoft, EA, Battle.net &amp; Mobile.</p>
+      </div>
+      <span id="resultsCount" class="results-count" aria-live="polite"></span>
+    </section>
+
+    <section id="cardsGrid" class="cards-grid" aria-live="polite"></section>
+    <section id="launchersHub" class="sources-panel" hidden></section>
+    <section id="newsList" class="news-grid" aria-live="polite" hidden></section>
+    <section id="sourcesPanel" class="sources-panel" hidden></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>
+        <strong>LootPulse</strong> aggregates publicly available giveaway &amp; RSS feeds (Epic Games Store, GamerPower, CheapShark, PC Gamer, Eurogamer, Rock Paper Shotgun, IGN). All trademarks belong to their respective publishers.
+      </p>
+      <p class="footer-meta">
+        Keyboard: <kbd>/</kbd> search · <kbd>Esc</kbd> close modal · Installable as a PWA for anytime access.
+      </p>
+    </div>
+  </footer>
+
+  <dialog id="detailModal" class="detail-modal" aria-labelledby="modalTitle">
+    <div class="modal-card" id="modalContent"></div>
+  </dialog>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script type="module" src="/app.js?v=16"></script>
+</body>
+</html>
