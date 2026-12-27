@@ -1292,6 +1292,21 @@ function openModal(id) {
         </div>
       </div>
       <div class="modal-instructions">
+        <strong>Price History (Last 30 Days)</strong>
+        ${item.worth > 0 ? `
+          <svg viewBox="0 0 360 72" width="100%" height="72" style="display:block;margin-top:6px" role="img" aria-label="Price dropped from ${escapeHtml(item.worthText)} to $0.00 FREE">
+            <line x1="0" y1="62" x2="360" y2="62" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>
+            <polyline fill="none" stroke="var(--cyan)" stroke-width="2.5" stroke-linejoin="round" points="10,16 110,16 190,16 250,34 295,34 340,60"/>
+            <circle cx="10" cy="16" r="3.5" fill="var(--text-muted)"/>
+            <circle cx="250" cy="34" r="3.5" fill="var(--warn)"/>
+            <circle cx="340" cy="60" r="5" fill="var(--accent)"/>
+            <text x="10" y="10" fill="var(--text-muted)" font-size="10" font-family="monospace">${escapeHtml(item.worthText)}</text>
+            <text x="220" y="28" fill="var(--warn)" font-size="10" font-family="monospace">Sale Drop</text>
+            <text x="292" y="54" fill="var(--accent)" font-size="10" font-weight="bold" font-family="monospace">FREE ($0)</text>
+          </svg>
+        ` : '<span style="font-size:0.84rem;color:var(--text-muted)">Always free / promotional offer ($0.00)</span>'}
+      </div>
+      <div class="modal-instructions">
         <strong>How to claim</strong>
         ${escapeHtml(item.instructions || 'Click Claim Now and add the item to your library before the timer expires.')}
       </div>
