@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=8" />
+  <link rel="stylesheet" href="/styles.css?v=9" />
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -181,6 +181,10 @@
           $15+ Only
         </button>
 
+        <button id="toggleAaaOnly" class="chip-toggle" type="button" aria-pressed="false">
+          AAA ($30+)
+        </button>
+
         <button id="selectAllVisibleBtn" class="chip-toggle" type="button">
           Select All
         </button>
@@ -227,6 +231,12 @@
       <p>
         <strong>ClaimDeck</strong> aggregates publicly available giveaway &amp; RSS feeds (Epic Games Store, GamerPower, CheapShark, PC Gamer, Eurogamer, Rock Paper Shotgun, IGN). All trademarks belong to their respective publishers.
       </p>
+      <div class="accent-swatches" role="group" aria-label="Accent color theme">
+        <button class="swatch-btn active" data-accent="lime" style="background:#b6ff4d" title="Neon Lime" aria-label="Neon Lime theme" type="button"></button>
+        <button class="swatch-btn" data-accent="cyan" style="background:#38bdf8" title="Cyber Cyan" aria-label="Cyber Cyan theme" type="button"></button>
+        <button class="swatch-btn" data-accent="purple" style="background:#c084fc" title="Electric Purple" aria-label="Electric Purple theme" type="button"></button>
+        <button class="swatch-btn" data-accent="red" style="background:#fb7185" title="Crimson Red" aria-label="Crimson Red theme" type="button"></button>
+      </div>
       <p class="footer-meta">
         Keyboard: <kbd>/</kbd> search · <kbd>Esc</kbd> close modal · Installable as a PWA for anytime access.
       </p>
@@ -239,6 +249,6 @@
 
   <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="/app.js?v=21"></script>
+  <script type="module" src="/app.js?v=22"></script>
 </body>
 </html>
