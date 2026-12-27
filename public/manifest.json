@@ -1,0 +1,17 @@
+{
+  "name": "LootPulse — Free Games Across Every Launcher",
+  "short_name": "LootPulse",
+  "description": "Track live free games, DLC, beta keys, and freebie gaming news across Steam, Epic, GOG, PlayStation, Xbox, Switch, Itch.io, Ubisoft, EA, and Mobile.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090b10",
+  "theme_color": "#090b10",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
