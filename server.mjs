@@ -376,6 +376,9 @@ function classifyNewsTags(title = '', summary = '') {
   if (/(gpu|cpu|rtx|radeon|geforce|nvidia|amd|intel|ryzen|ddr5|ssd|nvme|motherboard|monitor|hardware|benchmark|ram|cooler|psu|graphics card|laptop)/.test(text)) {
     tags.push('hardware');
   }
+  if (/(denuvo|drm|anti-tamper|drm-free|drm free|anti-cheat)/.test(text)) {
+    tags.push('drm');
+  }
   if (!tags.length) tags.push('general');
   return [...new Set(tags)];
 }
