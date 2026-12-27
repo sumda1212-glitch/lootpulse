@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://claimdeck.vercel.app/sitemap.xml
