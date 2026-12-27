@@ -58,6 +58,7 @@ const els = {
   themeToggleBtn: document.getElementById('themeToggleBtn'),
   brandHome: document.getElementById('brandHome'),
   fallbackBanner: document.getElementById('fallbackBanner'),
+  tickerBar: document.getElementById('tickerBar'),
   heroSection: document.getElementById('heroSection'),
   frontNewsSection: document.getElementById('frontNewsSection'),
   statsStrip: document.getElementById('statsStrip'),
@@ -841,6 +842,32 @@ function renderViewCopy() {
   els.viewSubtitle.textContent = copy.sub;
 }
 
+function renderTicker() {
+  if (!els.tickerBar) return;
+  const freebies = state.giveaways
+    .filter((i) => i.status === 'active')
+    .slice(0, 6)
+    .map((i) => ({ label: `FREE: ${i.title}${i.worth > 0 ? ` (${i.worthText})` : ''}`, url: safeUrl(i.url) }));
+  const headlines = state.news
+    .slice(0, 4)
+    .map((n) => ({ label: `${n.outlet}: ${n.title}`, url: safeUrl(n.url) }));
+  const entries = [...freebies, ...headlines];
+  if (!entries.length) {
+    els.tickerBar.hidden = true;
+    return;
+  }
+  const markup = entries
+    .map((e) => `<a class="ticker-item" href="${escapeHtml(e.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(e.label)}</a>`)
+    .join('');
+  els.tickerBar.hidden = false;
+  els.tickerBar.innerHTML = `
+    <span class="ticker-label">LIVE</span>
+    <div class="ticker-viewport">
+      <div class="ticker-track">${markup}${markup}</div>
+    </div>
+  `;
+}
+
 let carouselIndex = 0;
 let carouselDir = 'next';
 let carouselTimer = null;
@@ -1187,6 +1214,7 @@ function render() {
 
   updateCountsAndStats();
   renderViewCopy();
+  renderTicker();
   renderHero();
   renderFrontNews();
 
@@ -1261,6 +1289,8 @@ function openModal(id) {
         <button class="btn btn-secondary" type="button" id="modalClaimBtn">${claimed ? 'Claimed ✓' : 'Mark Claimed'}</button>
         <button class="btn btn-secondary" type="button" id="modalSaveBtn">${saved ? 'Saved ✓' : 'Save'}</button>
         <button class="btn btn-secondary" type="button" id="modalCopyBtn">Copy Link</button>
+        <a class="btn btn-secondary" href="https://wa.me/?text=${encodeURIComponent(`Free game on ClaimDeck: ${item.title} (${item.worth > 0 ? item.worthText : 'FREE'}) -> ${safeUrl(item.url)}`)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="btn btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent('https://claimdeck.vercel.app/')}" target="_blank" rel="noopener noreferrer">Facebook</a>
       </div>
     </div>
   `;
