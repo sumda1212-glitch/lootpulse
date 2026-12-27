@@ -69,6 +69,7 @@ const els = {
   fallbackBanner: document.getElementById('fallbackBanner'),
   tickerBar: document.getElementById('tickerBar'),
   heroSection: document.getElementById('heroSection'),
+  frontUpcomingSection: document.getElementById('frontUpcomingSection'),
   frontNewsSection: document.getElementById('frontNewsSection'),
   statsStrip: document.getElementById('statsStrip'),
   filterBar: document.getElementById('filterBar'),
@@ -1261,6 +1262,72 @@ function renderLaunchersHub() {
   });
 }
 
+function renderFrontUpcoming() {
+  if (!els.frontUpcomingSection) return;
+  const upcoming = state.giveaways.filter((i) => i.status === 'upcoming');
+  const show = state.tab === 'live' && !state.search && upcoming.length > 0;
+  if (!show) {
+    els.frontUpcomingSection.hidden = true;
+    return;
+  }
+
+  els.frontUpcomingSection.hidden = false;
+  els.frontUpcomingSection.innerHTML = `
+    <div class="front-news-header">
+      <div class="front-news-title-wrap">
+        <span class="breaking-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Coming Soon
+        </span>
+        <h2 class="front-news-heading">Upcoming Free Games (${upcoming.length})</h2>
+      </div>
+      <button class="text-btn" type="button" id="frontViewUpcomingBtn">Open Coming Soon →</button>
+    </div>
+    <div class="cards-grid">
+      ${upcoming.slice(0, 4).map((item) => {
+        const launcher = LAUNCHER_MAP[item.primaryLauncher] || LAUNCHER_MAP.other;
+        return `
+          <article class="game-card">
+            <div class="card-media" data-open-modal="${escapeHtml(item.id)}">
+              <div class="badge-top-left">
+                <span class="pill pill-launcher">
+                  <span class="launcher-dot" style="background:${launcher.color}"></span>
+                  ${escapeHtml(launcher.label)}
+                </span>
+                <span class="pill pill-upcoming">SOON</span>
+              </div>
+              <div class="badge-top-right">
+                <span class="pill pill-worth">${escapeHtml(item.worth > 0 ? `SAVE ${item.worthText}` : 'FREE')}</span>
+              </div>
+              ${renderMediaBlock(item)}
+            </div>
+            <div class="card-body">
+              <h3 class="card-title" data-open-modal="${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
+              <div class="card-meta-row">
+                <span class="pill pill-type">${escapeHtml(item.type)}</span>
+                <span class="timer-text urgent" data-timer="${escapeHtml(item.startDate || '')}" data-mode="start">
+                  ${escapeHtml(formatCountdown(item.startDate, 'start'))}
+                </span>
+              </div>
+              <div class="card-actions">
+                <a class="btn btn-primary btn-sm btn-claim" href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">
+                  Preview Drop →
+                </a>
+                <button class="mini-icon-btn ${state.savedIds.has(item.id) ? 'active-save' : ''}" type="button" data-toggle-save="${escapeHtml(item.id)}" aria-label="Save upcoming drop" title="Remind / Save">
+                  <svg viewBox="0 0 24 24" fill="${state.savedIds.has(item.id) ? 'currentColor' : 'none'}"><path d="M6 4h12v17l-6-4-6 4V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('')}
+    </div>
+  `;
+
+  attachImgFallbacks(els.frontUpcomingSection);
+  document.getElementById('frontViewUpcomingBtn')?.addEventListener('click', () => switchTab('upcoming'));
+}
+
 function render() {
   document.querySelectorAll('.nav-tab').forEach((btn) => {
     btn.classList.toggle('active', btn.dataset.tab === state.tab);
@@ -1291,6 +1358,7 @@ function render() {
   renderViewCopy();
   renderTicker();
   renderHero();
+  renderFrontUpcoming();
   renderFrontNews();
 
   if (!isSources && !isLaunchers) renderLauncherChips();
