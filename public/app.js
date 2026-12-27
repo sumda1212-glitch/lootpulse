@@ -446,6 +446,11 @@ function getFilteredNews() {
       ['tomshardware', 'videocardz'].includes(n.sourceId) ||
       (n.tags || []).includes('hardware')
     );
+  } else if (state.newsMode === 'drm') {
+    items = items.filter((n) =>
+      (n.tags || []).includes('drm') ||
+      /(denuvo|drm|anti-tamper)/i.test(`${n.title} ${n.summary}`)
+    );
   }
   if (state.launcher !== 'all') {
     items = items.filter((n) => (n.launchers || []).includes(state.launcher) || (n.tags || []).includes(state.launcher));
