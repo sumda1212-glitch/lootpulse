@@ -745,7 +745,7 @@ function renderSources() {
 
     <div class="panel-card">
       <h2>Live Upstream Feed Health</h2>
-      <p>LootPulse pulls directly from public giveaway APIs and gaming RSS feeds with server-side caching so it stays fast and avoids CORS issues.</p>
+      <p>ClaimDeck pulls directly from public giveaway APIs and gaming RSS feeds with server-side caching so it stays fast and avoids CORS issues.</p>
       <div class="sources-grid">
         ${sourceEntries.length ? sourceEntries.map((s) => `
           <div class="source-item">
