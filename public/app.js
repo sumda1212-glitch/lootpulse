@@ -845,9 +845,11 @@ function renderFrontNews() {
     return;
   }
 
-  const latest = state.news
+  const sortedNews = state.news
     .slice()
     .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
+  const withImages = sortedNews.filter((n) => Boolean(n.image));
+  const latest = withImages.length >= 8 ? withImages : [...withImages, ...sortedNews.filter((n) => !n.image)];
 
   const slides = latest.slice(0, 5);
   if (carouselIndex >= slides.length) carouselIndex = 0;
