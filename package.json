@@ -1,0 +1,14 @@
+{
+  "name": "lootpulse",
+  "version": "1.0.0",
+  "description": "Find every free game, giveaway, and gaming freebie news across every launcher, anytime, anywhere.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
