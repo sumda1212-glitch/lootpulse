@@ -937,6 +937,7 @@ function renderFrontNews() {
         </span>
         <h2 class="front-news-heading">Gaming News &amp; Freebies</h2>
       </div>
+      <button class="text-btn" type="button" id="frontViewAllNewsBtn">View All News →</button>
     </div>
 
     <div class="edge-bento">
