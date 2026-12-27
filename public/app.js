@@ -24,6 +24,8 @@ const STORAGE_KEYS = {
   theme: 'lootpulse_theme_v1',
   notifyLaunchers: 'lootpulse_notify_launchers_v1',
   seenIds: 'lootpulse_seen_ids_v1',
+  accent: 'claimdeck_accent_v1',
+  hypeIds: 'claimdeck_hype_v1',
 };
 
 const state = {
@@ -41,9 +43,11 @@ const state = {
   sort: 'ending',
   hideClaimed: false,
   highValueOnly: false,
+  aaaOnly: false,
   newsMode: 'freebie',
   savedIds: new Set(readJson(STORAGE_KEYS.saved, [])),
   claimedIds: new Set(readJson(STORAGE_KEYS.claimed, [])),
+  hypeIds: new Set(readJson(STORAGE_KEYS.hypeIds, [])),
   selectedIds: new Set(),
   notifyLaunchers: new Set(readJson(STORAGE_KEYS.notifyLaunchers, ['steam', 'epic', 'gog', 'playstation', 'xbox'])),
 };
@@ -72,6 +76,7 @@ const els = {
   sortSelect: document.getElementById('sortSelect'),
   toggleHideClaimed: document.getElementById('toggleHideClaimed'),
   toggleHighValue: document.getElementById('toggleHighValue'),
+  toggleAaaOnly: document.getElementById('toggleAaaOnly'),
   selectAllVisibleBtn: document.getElementById('selectAllVisibleBtn'),
   bulkClaimBtn: document.getElementById('bulkClaimBtn'),
   resetFiltersBtn: document.getElementById('resetFiltersBtn'),
@@ -397,6 +402,9 @@ function getFilteredGiveaways() {
   if (state.highValueOnly) {
     items = items.filter((i) => Number(i.worth) >= 15);
   }
+  if (state.aaaOnly) {
+    items = items.filter((i) => Number(i.worth) >= 30);
+  }
   if (q) {
     items = items.filter((i) =>
       `${i.title} ${i.description} ${(i.platforms || []).join(' ')} ${(i.launchers || []).join(' ')} ${i.source}`
@@ -638,7 +646,11 @@ function renderGiveawayCards() {
             <h3 class="card-title" data-open-modal="${escapeHtml(item.id)}">${escapeHtml(item.title)}</h3>
             <p class="card-desc">${escapeHtml(item.description || item.platforms?.join(' · ') || 'Free limited-time gaming offer.')}</p>
             <div class="card-meta-row">
-              <span class="pill pill-type">${escapeHtml(item.type)}</span>
+              <span style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap">
+                <span class="pill pill-type">${escapeHtml(item.type)}</span>
+                ${Number(item.worth) >= 30 ? '<span class="aaa-pill">AAA</span>' : ''}
+                ${item.rating ? `<span class="rating-pill">${escapeHtml(item.rating.replace(' Positive', ''))}</span>` : ''}
+              </span>
               <span class="timer-text ${urgent ? 'urgent' : ''}" data-timer="${escapeHtml(dateRef || '')}" data-mode="${mode}">
                 ${escapeHtml(timerLabel)}
               </span>
@@ -655,6 +667,9 @@ function renderGiveawayCards() {
               </button>
               <button class="mini-icon-btn ${saved ? 'active-save' : ''}" type="button" data-toggle-save="${escapeHtml(item.id)}" aria-label="${saved ? 'Remove bookmark' : 'Save for later'}" title="${saved ? 'Saved' : 'Save for later'}">
                 <svg viewBox="0 0 24 24" fill="${saved ? 'currentColor' : 'none'}"><path d="M6 4h12v17l-6-4-6 4V4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              </button>
+              <button class="mini-icon-btn ${state.hypeIds.has(item.id) ? 'active-claim' : ''}" type="button" data-toggle-hype="${escapeHtml(item.id)}" aria-label="Hype this freebie" title="Hype / Upvote">
+                🔥
               </button>
             </div>
           </div>
@@ -1197,6 +1212,7 @@ function render() {
 
   els.toggleHideClaimed.setAttribute('aria-pressed', String(state.hideClaimed));
   els.toggleHighValue.setAttribute('aria-pressed', String(state.highValueOnly));
+  if (els.toggleAaaOnly) els.toggleAaaOnly.setAttribute('aria-pressed', String(state.aaaOnly));
   els.clearSearchBtn.hidden = !state.search;
   if (els.bulkClaimBtn) {
     const selCount = state.selectedIds.size;
@@ -1408,6 +1424,10 @@ els.toggleHighValue.addEventListener('click', () => {
   state.highValueOnly = !state.highValueOnly;
   render();
 });
+els.toggleAaaOnly?.addEventListener('click', () => {
+  state.aaaOnly = !state.aaaOnly;
+  render();
+});
 els.selectAllVisibleBtn?.addEventListener('click', () => {
   const visible = getFilteredGiveaways();
   const allSelected = visible.length > 0 && visible.every((i) => state.selectedIds.has(i.id));
@@ -1473,6 +1493,28 @@ document.addEventListener('click', (e) => {
   const saveBtn = e.target.closest('[data-toggle-save]');
   if (saveBtn) {
     toggleSave(saveBtn.dataset.toggleSave);
+    return;
+  }
+  const hypeBtn = e.target.closest('[data-toggle-hype]');
+  if (hypeBtn) {
+    const id = hypeBtn.dataset.toggleHype;
+    if (state.hypeIds.has(id)) {
+      state.hypeIds.delete(id);
+    } else {
+      state.hypeIds.add(id);
+      toast('Hyped! 🔥');
+    }
+    writeJson(STORAGE_KEYS.hypeIds, [...state.hypeIds]);
+    render();
+    return;
+  }
+  const swatchBtn = e.target.closest('[data-accent]');
+  if (swatchBtn) {
+    const accent = swatchBtn.dataset.accent;
+    document.documentElement.dataset.accent = accent;
+    writeJson(STORAGE_KEYS.accent, accent);
+    document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.toggle('active', b.dataset.accent === accent));
+    toast(`Theme: ${accent}`);
   }
 });
 
@@ -1502,6 +1544,9 @@ if (initialTab && ['live', 'launchers', 'upcoming', 'news', 'saved', 'sources'].
   state.tab = initialTab;
 }
 applyTheme(readJson(STORAGE_KEYS.theme, 'dark'));
+const savedAccent = readJson(STORAGE_KEYS.accent, 'lime');
+document.documentElement.dataset.accent = savedAccent;
+document.querySelectorAll('.swatch-btn').forEach((b) => b.classList.toggle('active', b.dataset.accent === savedAccent));
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
