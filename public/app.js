@@ -842,6 +842,9 @@ function renderViewCopy() {
 }
 
 let carouselIndex = 0;
+let carouselDir = 'next';
+let carouselTimer = null;
+let carouselHovered = false;
 
 function renderFrontNews() {
   const show = state.tab === 'live' && !state.search && state.news.length > 0;
@@ -889,7 +892,7 @@ function renderFrontNews() {
 
     <div class="edge-bento">
       <!-- Featured 2-col Carousel -->
-      <article class="edge-carousel">
+      <article class="edge-carousel slide-in-${carouselDir}" id="edgeCarouselCard">
         ${activeSlide.image
           ? `<img class="edge-carousel-bg" src="${escapeHtml(activeSlide.image)}" alt="${escapeHtml(activeSlide.title)}" loading="lazy" data-fallback-title="${escapeHtml(activeSlide.title)}" data-fallback-bg="${escapeHtml(fallbackGradient(activeSlide))}" />`
           : `<div class="edge-carousel-bg" style="background:${fallbackGradient(activeSlide)}"></div>`}
@@ -1005,19 +1008,39 @@ function renderFrontNews() {
   attachImgFallbacks(els.frontNewsSection);
 
   document.getElementById('carouselPrevBtn')?.addEventListener('click', () => {
+    carouselDir = 'prev';
     carouselIndex = (carouselIndex - 1 + slides.length) % slides.length;
     renderFrontNews();
   });
   document.getElementById('carouselNextBtn')?.addEventListener('click', () => {
+    carouselDir = 'next';
     carouselIndex = (carouselIndex + 1) % slides.length;
     renderFrontNews();
   });
   els.frontNewsSection.querySelectorAll('[data-slide]').forEach((dot) => {
     dot.addEventListener('click', () => {
-      carouselIndex = Number(dot.dataset.slide);
+      const nextIdx = Number(dot.dataset.slide);
+      carouselDir = nextIdx >= carouselIndex ? 'next' : 'prev';
+      carouselIndex = nextIdx;
       renderFrontNews();
     });
   });
+
+  const carouselEl = document.getElementById('edgeCarouselCard');
+  if (carouselEl) {
+    carouselEl.addEventListener('mouseenter', () => { carouselHovered = true; });
+    carouselEl.addEventListener('mouseleave', () => { carouselHovered = false; });
+  }
+  if (!carouselTimer) {
+    carouselTimer = setInterval(() => {
+      if (carouselHovered || state.tab !== 'live' || state.search || els.detailModal.open) return;
+      const count = Math.min(5, state.news.filter((n) => n.image).length || state.news.length);
+      if (count < 2) return;
+      carouselDir = 'next';
+      carouselIndex = (carouselIndex + 1) % count;
+      renderFrontNews();
+    }, 5500);
+  }
   els.frontNewsSection.querySelectorAll('[data-follow-pub]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const id = btn.dataset.followPub;
