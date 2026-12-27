@@ -1573,6 +1573,58 @@ body {
   animation: modalPop 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* ---------- Live Breaking Ticker ---------- */
+.ticker-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  overflow: hidden;
+}
+.ticker-label {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.ticker-viewport {
+  overflow: hidden;
+  flex: 1;
+  white-space: nowrap;
+}
+.ticker-track {
+  display: inline-flex;
+  gap: 28px;
+  animation: tickerScroll 36s linear infinite;
+}
+.ticker-bar:hover .ticker-track {
+  animation-play-state: paused;
+}
+.ticker-item {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: color 0.15s ease;
+}
+.ticker-item:hover {
+  color: var(--accent);
+}
+@keyframes tickerScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
 @keyframes slideBlurNext {
   0% {
     opacity: 0.25;
