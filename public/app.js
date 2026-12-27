@@ -937,7 +937,6 @@ function renderFrontNews() {
         </span>
         <h2 class="front-news-heading">Gaming News &amp; Freebies</h2>
       </div>
-      <button class="text-btn" type="button" id="frontViewAllNewsBtn">View All News →</button>
     </div>
 
     <div class="edge-bento">
@@ -1052,6 +1051,23 @@ function renderFrontNews() {
           </div>
         </div>
       </aside>
+    </div>
+
+    <div class="news-grid" style="margin-top:16px">
+      ${pool.slice(5, 17).map((item) => `
+        <a class="edge-news-card" href="${escapeHtml(safeUrl(item.url))}" target="_blank" rel="noopener noreferrer">
+          <div class="edge-news-media">
+            ${renderMediaBlock(item)}
+          </div>
+          <div class="edge-news-body">
+            <div class="news-top">
+              <span class="news-outlet">${escapeHtml(item.outlet)}</span>
+              <time datetime="${escapeHtml(item.publishedAt)}">${escapeHtml(formatRelativeTime(item.publishedAt))}</time>
+            </div>
+            <h3 class="edge-news-headline">${escapeHtml(item.title)}</h3>
+          </div>
+        </a>
+      `).join('')}
     </div>
   `;
 
