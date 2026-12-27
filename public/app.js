@@ -895,11 +895,14 @@ function renderFrontNews() {
     return;
   }
 
+  const gamingOnlyIds = new Set(['pcgamer', 'rps', 'eurogamer', 'ign', 'playstation', 'xbox', 'nintendolife']);
   const sortedNews = state.news
+    .filter((n) => gamingOnlyIds.has(n.sourceId))
     .slice()
     .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
-  const withImages = sortedNews.filter((n) => Boolean(n.image));
-  const latest = withImages.length >= 8 ? withImages : [...withImages, ...sortedNews.filter((n) => !n.image)];
+  const pool = sortedNews.length ? sortedNews : state.news;
+  const withImages = pool.filter((n) => Boolean(n.image));
+  const latest = withImages.length >= 5 ? withImages : [...withImages, ...pool.filter((n) => !n.image)];
 
   const slides = latest.slice(0, 5);
   if (carouselIndex >= slides.length) carouselIndex = 0;
