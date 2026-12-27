@@ -934,7 +934,7 @@ function renderFrontNews() {
 
     <div class="edge-bento">
       <!-- Featured Full-Width Carousel -->
-      <article class="edge-carousel slide-in-${carouselDir}" id="edgeCarouselCard" style="grid-column: 1 / -1; min-height: 400px">
+      <article class="edge-carousel slide-in-${carouselDir}" id="edgeCarouselCard" style="grid-column: 1 / -1; min-height: 540px">
         ${activeSlide.image
           ? `<img class="edge-carousel-bg" src="${escapeHtml(activeSlide.image)}" alt="${escapeHtml(activeSlide.title)}" loading="lazy" data-fallback-title="${escapeHtml(activeSlide.title)}" data-fallback-bg="${escapeHtml(fallbackGradient(activeSlide))}" />`
           : `<div class="edge-carousel-bg" style="background:${fallbackGradient(activeSlide)}"></div>`}
