@@ -623,7 +623,7 @@ function renderGiveawayCards() {
               ${claimed ? '<span class="pill pill-claimed">CLAIMED</span>' : ''}
             </div>
             <div class="badge-top-right">
-              <span class="pill pill-worth">${escapeHtml(item.worth > 0 ? item.worthText : item.type.toUpperCase())}</span>
+              <span class="pill pill-worth">${escapeHtml(item.worth > 0 ? `SAVE ${item.worthText}` : item.type.toUpperCase())}</span>
             </div>
             ${renderMediaBlock(item)}
           </div>
@@ -1203,6 +1203,20 @@ function openModal(id) {
       </div>
       <h2 id="modalTitle">${escapeHtml(item.title)}</h2>
       <p style="margin:0;color:var(--text-muted)">${escapeHtml(item.description || 'Limited-time free gaming offer.')}</p>
+      <div class="modal-instructions" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>Original Price</strong>
+          <span style="font-family:var(--font-mono);text-decoration:line-through;color:var(--text-dim)">${escapeHtml(item.worth > 0 ? item.worthText : '$0.00')}</span>
+        </div>
+        <div>
+          <strong>Current Price</strong>
+          <span style="font-family:var(--font-mono);color:var(--accent);font-weight:700">$0.00 FREE</span>
+        </div>
+        <div>
+          <strong>Savings</strong>
+          <span style="font-family:var(--font-mono);color:var(--cyan);font-weight:700">${item.worth > 0 ? `100% OFF (${escapeHtml(item.worthText)})` : 'Free Offer'}</span>
+        </div>
+      </div>
       <div class="modal-instructions">
         <strong>How to claim</strong>
         ${escapeHtml(item.instructions || 'Click Claim Now and add the item to your library before the timer expires.')}
