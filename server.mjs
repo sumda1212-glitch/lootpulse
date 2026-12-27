@@ -379,6 +379,9 @@ function classifyNewsTags(title = '', summary = '') {
   if (/(denuvo|drm|anti-tamper|drm-free|drm free|anti-cheat)/.test(text)) {
     tags.push('drm');
   }
+  if (/(upcoming|release date|announced|reveal|trailer|coming soon|launches|delayed|showcase|early access|2027|2028)/.test(text)) {
+    tags.push('upcoming');
+  }
   if (!tags.length) tags.push('general');
   return [...new Set(tags)];
 }
