@@ -1,8 +1,8 @@
-const CACHE_NAME = 'lootpulse-v38';
+const CACHE_NAME = 'lootpulse-v39';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
-  '/styles.css?v=10',
+  '/styles.css?v=11',
   '/app.js?v=36',
   '/icon.svg',
   '/manifest.json',
