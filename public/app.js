@@ -978,9 +978,11 @@ function renderFrontNews() {
     <div class="edge-bento">
       <!-- Featured Full-Width Carousel -->
       <article class="edge-carousel slide-in-${carouselDir}" id="edgeCarouselCard" style="grid-column: 1 / -1; min-height: 640px">
-        ${activeSlide.image
-          ? `<img class="edge-carousel-bg" src="${escapeHtml(activeSlide.image)}" alt="${escapeHtml(activeSlide.title)}" loading="lazy" data-fallback-title="${escapeHtml(activeSlide.title)}" data-fallback-bg="${escapeHtml(fallbackGradient(activeSlide))}" />`
-          : `<div class="edge-carousel-bg" style="background:${fallbackGradient(activeSlide)}"></div>`}
+        <a href="${escapeHtml(safeUrl(activeSlide.url))}" target="_blank" rel="noopener noreferrer" aria-label="Open article on ${escapeHtml(activeSlide.outlet)}" style="position:absolute;inset:0;z-index:1">
+          ${activeSlide.image
+            ? `<img class="edge-carousel-bg" src="${escapeHtml(activeSlide.image)}" alt="${escapeHtml(activeSlide.title)}" loading="lazy" data-fallback-title="${escapeHtml(activeSlide.title)}" data-fallback-bg="${escapeHtml(fallbackGradient(activeSlide))}" />`
+            : `<div class="edge-carousel-bg" style="background:${fallbackGradient(activeSlide)}"></div>`}
+        </a>
         <button class="edge-carousel-nav prev" type="button" id="carouselPrevBtn" aria-label="Previous story">‹</button>
         <button class="edge-carousel-nav next" type="button" id="carouselNextBtn" aria-label="Next story">›</button>
         <div class="edge-carousel-overlay">
