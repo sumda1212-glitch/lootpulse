@@ -354,12 +354,9 @@ body {
   grid-template-columns: 1.25fr 1fr;
   gap: 28px;
   padding: 28px;
-  border-radius: 22px;
-  border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at 12% 20%, rgba(182, 255, 77, 0.14), transparent 46%),
-    radial-gradient(circle at 88% 82%, rgba(56, 189, 248, 0.14), transparent 48%),
-    var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
   overflow: hidden;
   box-shadow: var(--shadow);
 }
@@ -748,11 +745,9 @@ body {
 
 /* Compact Radar Summary Card (Edge Weather-style) */
 .edge-radar-card {
-  border-radius: 16px;
-  border: 1px solid var(--border-strong);
-  background:
-    radial-gradient(circle at 85% 15%, rgba(56, 189, 248, 0.22), transparent 55%),
-    var(--bg-card);
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
   padding: 16px;
   display: flex;
   flex-direction: column;
