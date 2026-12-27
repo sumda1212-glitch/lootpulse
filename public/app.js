@@ -934,8 +934,9 @@ function renderFrontNews() {
   }
 
   const gamingOnlyIds = new Set(['pcgamer', 'rps', 'eurogamer', 'ign', 'playstation', 'xbox', 'nintendolife']);
+  const blockedWords = /(doja cat|kardashian|celebrity|rapper|singer|tiktok|influenc|onlyfans|nsfw|bikini|lingerie|gossip|drama|actor|actress|politics|election|trump|biden|president|netflix|hbo|disney\+)/i;
   const sortedNews = state.news
-    .filter((n) => gamingOnlyIds.has(n.sourceId))
+    .filter((n) => gamingOnlyIds.has(n.sourceId) && !blockedWords.test(`${n.title} ${n.summary}`))
     .slice()
     .sort((a, b) => Date.parse(b.publishedAt || 0) - Date.parse(a.publishedAt || 0));
   const pool = sortedNews.length ? sortedNews : state.news;
